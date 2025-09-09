@@ -1,0 +1,21 @@
+<input type="text" type="text">
+<button onclick="send()">Send</button>
+<pre id="output"></pre>
+<script>
+    const input = document.querySelector("input");
+    const output = document.getElementById("output");
+    const ws = new WebSocket(`ws://localhost:8080/allchat`);
+
+    ws.onopen = () => {
+        output.innerHTML += "Status: Connected\n";
+    };
+
+    ws.onmessage = (event) => {
+        output.innerHTML += "Server: " + event.data + "\n";
+    };
+
+    function send() {
+        ws.send(input.value);
+        input.value = "";
+    }
+</script>
